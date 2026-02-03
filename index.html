@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pranjal, Be My Valentine ❤️</title>
+
+<style>
+    body {
+        font-family: "Poppins", Arial, sans-serif;
+        background: #ffdde1;
+        overflow: hidden;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+    }
+
+    h1 {
+        font-size: 3rem;
+        color: #ff3366;
+        margin-top: 90px;
+        text-shadow: 2px 2px #fff;
+        animation: pop 1.5s infinite alternate;
+    }
+
+    h2.sub {
+        margin-top: -10px;
+        font-size: 1.6rem;
+        color: #ff578a;
+    }
+
+    @keyframes pop {
+        0% { transform: scale(1); }
+        100% { transform: scale(1.07); }
+    }
+
+    .buttons {
+        margin-top: 40px;
+        position: relative;
+    }
+
+    button {
+        font-size: 1.5rem;
+        padding: 15px 30px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    #yesBtn {
+        background-color: #ff3366;
+        color: white;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    #yesBtn:hover {
+        transform: scale(1.1);
+        background-color: #ff578a;
+    }
+
+    #noBtn {
+        background-color: #333;
+        color: white;
+        position: absolute;
+    }
+
+    /* Hearts falling */
+    .heart {
+        position: fixed;
+        top: -10px;
+        color: #ff3366;
+        font-size: 20px;
+        animation: fall 4s linear infinite;
+        pointer-events: none;
+    }
+
+    @keyframes fall {
+        0% { 
+            transform: translateY(0) rotate(0deg);
+            opacity: 1;
+        }
+        100% { 
+            transform: translateY(110vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+
+    /* Popup 1 */
+    #popup, #finalPopup {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        text-align: center;
+        width: 310px;
+        display: none;
+        animation: fadeIn 0.6s ease;
+    }
+
+    #popup h2, #finalPopup h2 {
+        color: #ff3366;
+        font-size: 2rem;
+        margin-bottom: 10px;
+    }
+
+    #finalPopup h2 {
+        font-size: 2.3rem;
+        animation: glow 1.5s infinite alternate;
+    }
+
+    @keyframes glow {
+        0% { text-shadow: 0 0 10px #ff336699; }
+        100% { text-shadow: 0 0 25px #ff3366; }
+    }
+
+    #popup p, #finalPopup p {
+        font-size: 1.3rem;
+        color: #555;
+    }
+
+    #popup button, #finalPopup button {
+        margin-top: 15px;
+        background: #ff3366;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 10px;
+        font-size: 1.1rem;
+        cursor: pointer;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translate(-50%, -45%); }
+        to   { opacity: 1; transform: translate(-50%, -50%); }
+    }
+</style>
+
+</head>
+<body>
+
+<h1>Pranjal, Will You Be My Valentine? ❤️</h1>
+<h2 class="sub">I made this just for you 💘</h2>
+
+<div class="buttons">
+    <button id="yesBtn">Yes 😍</button>
+    <button id="noBtn">No 😭</button>
+</div>
+
+<!-- Romantic popup -->
+<div id="popup">
+    <h2>Yayyy Pranjal! ❤️</h2>
+    <p>I knew you'd say YES 😍</p>
+    <button onclick="showFinal()">Aww 🥰</button>
+</div>
+
+<!-- FINAL SURPRISE POPUP -->
+<div id="finalPopup">
+    <h2>Pranjal...</h2>
+    <p>Will you be mine forever Valentine? ❤️</p>
+    <button onclick="closeEverything()">Of course 😘</button>
+</div>
+
+<script>
+    // No button movement
+    const noBtn = document.getElementById("noBtn");
+    noBtn.addEventListener("mouseover", () => {
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 100);
+
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    });
+
+    // Show popup 1
+    document.getElementById("yesBtn").addEventListener("click", () => {
+        document.getElementById("popup").style.display = "block";
+    });
+
+    // Show final popup
+    function showFinal() {
+        document.getElementById("popup").style.display = "none";
+        document.getElementById("finalPopup").style.display = "block";
+    }
+
+    // Close everything
+    function closeEverything() {
+        document.getElementById("finalPopup").style.display = "none";
+    }
+
+    // Generate falling hearts
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 15 + "px";
+        heart.style.animationDuration = Math.random() * 2 + 3 + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 4000);
+    }
+
+    setInterval(createHeart, 250);
+</script>
+
+</body>
+</html>
